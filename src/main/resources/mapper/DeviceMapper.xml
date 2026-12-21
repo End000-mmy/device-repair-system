@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.device_repair.mapper.DeviceMapper">
+
+<!-- id 必须和接口里的方法名完全一样 -->
+    <select id="selectAll" resultType="Device">
+        SELECT id, name, type, status, create_time AS createTime
+        FROM device
+    </select>
+    <insert id="insertDevice" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO device (name, type, status)
+        VALUES (#{name}, #{type}, #{status})
+    </insert>
+    <select id="selectById" resultType="Device">
+        SELECT id, name, type, status, create_time AS createTime
+        FROM device
+        WHERE id = #{id}
+    </select>
+    <update id="updateDevice">
+        UPDATE device
+        SET name = #{name}, type = #{type}, status = #{status}
+        WHERE id = #{id}
+    </update>
+    <delete id="deleteDevice">
+        DELETE FROM device WHERE id = #{id}
+    </delete>
+    <update id="updateStatus">
+        UPDATE device SET status = #{status} WHERE id = #{id}
+    </update>
+    <select id="selectByConditions" resultType="com.example.device_repair.entity.Device">
+        SELECT id, name, type, status, create_time AS createTime
+        FROM device
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+</mapper>
